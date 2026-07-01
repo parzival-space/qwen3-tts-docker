@@ -1,0 +1,25 @@
+name: qwen3-tts
+
+services:
+  app:
+    build: .
+    ports:
+      - "8100:8100/tcp"
+    tty: true
+    stdin_open: true
+    environment:
+      - MODEL=Qwen3-TTS-12Hz-1.7B
+      - MODE=base
+      - HOST=0.0.0.0
+      - PORT=8100
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+    volumes:
+      - data:/app:z
+volumes:
+  data:
